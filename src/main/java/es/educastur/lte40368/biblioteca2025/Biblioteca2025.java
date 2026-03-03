@@ -3,6 +3,7 @@
  */
 package es.educastur.lte40368.biblioteca2025;
 
+import java.lang.reflect.Array;
 import java.sql.SQLOutput;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -23,12 +24,158 @@ public class Biblioteca2025 {
     private static ArrayList<Prestamo> prestamosHist = new ArrayList();
 
     public static void main(String[] args) {
-        cargaDatos();
-        menuOpciones();
+        cargaDatosPrueba();
+        //menu(); COMENTAR - ESTA SERÍA LA LLAMADA AL METODO CON LOS MENUS DE VUESTRA APLICACION
+        //uno();
+        //dos();
+        tres();
+        cuatro();
+        cinco();
 
     }
 
-    public static void cargaDatos() {
+    //MÉTODO PARA MOSTRAR Y CONTABILIZAR LOS PRESTAMOS DE UN USUARIO/A
+    public static void muetra() {
+        System.out.print("DNI usuario para consultar prestamos:");
+        String dni = sc.next();
+        int pos = buscaDni(dni);
+        if (pos == -1) {
+            System.out.println("Ese no DNI no existe en la biblioteca");
+        } else {
+            System.out.println("Prestamos activos de " + libros.get(pos).getTitulo());
+            int cuentaActivos = 0;
+            for (Prestamo p : prestamos) {
+                if (p.getUsuarioPrest().equals(usuarios.get(pos))) {
+                    System.out.println(p);
+                    cuentaActivos++;
+                }
+            }
+            System.out.println(usuarios.get(pos).getNombre() + " tiene " + cuentaActivos + " prestamos actualmente");
+
+            System.out.println("\nPrestamos históricos de " + usuarios.get(pos).getNombre());
+            int cuentaHistoricos = 0;
+            for (Prestamo p : prestamosHist) {
+                if (p.getUsuarioPrest().getDni().equalsIgnoreCase(dni)) {
+                    System.out.println(p);
+                    cuentaHistoricos++;
+                }
+            }
+            System.out.println(usuarios.get(pos).getNombre() + " tiene " + cuentaHistoricos + " prestamos historicos");
+            int totales = cuentaActivos + cuentaHistoricos;
+            System.out.println(usuarios.get(pos).getNombre() + " tiene " + totales + " prestamos en total");
+        }
+    }
+
+    public static void uno() {
+        System.out.println("CONTABILIZAR METODO LIBROS");
+        System.out.print("ISBN  DE LIBRO PARA CONSULTAR:");
+        String isbn = sc.next();
+        int pos = buscaLibros(isbn);
+        if (pos == -1) {
+            System.out.println("Ese no DNI no existe en la biblioteca");
+        } else {
+            System.out.println("Prestamos activos de " + libros.get(pos).getTitulo());
+            int cuentaActivos = 0;
+            for (Prestamo p : prestamos) {
+                if (p.getLibroPrest().equals(libros.get(pos))) {
+                    System.out.println(p);
+                    cuentaActivos++;
+                }
+            }
+            System.out.println(libros.get(pos).getTitulo() + " tiene " + cuentaActivos + " prestamos actualmente");
+            System.out.println("\nPrestamos históricos de " + libros.get(pos).getTitulo());
+            int cuentaHistoricos = 0;
+            for (Prestamo p : prestamosHist) {
+                if (p.getLibroPrest().getIsbn().equalsIgnoreCase(isbn)) {
+                    System.out.println(p);
+                    cuentaHistoricos++;
+                }
+            }
+            System.out.println(libros.get(pos).getTitulo() + " tiene " + cuentaHistoricos + " prestamos historicos");
+            int totales = cuentaActivos + cuentaHistoricos;
+            System.out.println(libros.get(pos).getTitulo() + " tiene " + totales + " prestamos en total");
+        }
+    }
+
+    public static void dos() {
+        System.out.println("\nListado de libros nunca prestado");
+       
+        int sinPrestar = 0;
+        for (Prestamo p : prestamos) {
+            boolean prestado=false;
+            if (p.getLibroPrest().equals(p.getUsuarioPrest())) {
+                 prestado=true;
+                 break;
+            }
+            System.out.println(p);
+        }
+          
+    }
+
+    public static void tres() {
+        System.out.println("Listado usuarios con pretamos");
+        LocalDate hoy = LocalDate.now();
+        int presActuales = 0;
+        for (Prestamo p : prestamos) {
+            if (p.getUsuarioPrest().equals(p.getLibroPrest()) && p.getFechaPrest().equals(hoy)) {
+                presActuales++;
+                break;
+            }
+            System.out.println(p.getUsuarioPrest().getNombre() + " " + p.getUsuarioPrest().getEmail() + p.getUsuarioPrest().getTelefono());
+        }
+    }
+
+    public static void cuatro() {
+
+    }
+
+    public static void cinco() {
+
+    }
+
+    public static void cargaDatosPrueba() {
+        libros.add(new Libro("1-11", "El Hobbit", "JRR Tolkien", "Aventuras", 3));
+        libros.add(new Libro("1-22", "El Silmarillon", "JRR Tolkien", "Aventuras", 3));
+        libros.add(new Libro("1-33", "El Medico", "N. Gordon", "Aventuras", 4));
+        libros.add(new Libro("1-44", "Chaman", "N. Gordon", "Aventuras", 3));
+        libros.add(new Libro("1-55", "Momo", "M. Ende", "Aventuras", 2));
+        libros.add(new Libro("1-66", "Paraiso inhabitado", "A.M.Matute", "Aventuras", 2));
+        libros.add(new Libro("1-77", "Olvidado Rey Gudu", "A.M.Matute", "Aventuras", 0));
+        libros.add(new Libro("1-88", "El ultimo barco", "D.Villar", "Novela Negra", 3));
+        libros.add(new Libro("1-99", "Ojos de agua", "D.Villar", "Novela Negra", 0));
+
+        usuarios.add(new Usuario("11", "Ana", "ana@email.com", "621111111"));
+        usuarios.add(new Usuario("22", "David", "david@email.com", "622222222"));
+        usuarios.add(new Usuario("33", "Bea", "bea@email.com", "623333333"));
+        usuarios.add(new Usuario("44", "Lucas", "lucas@email.com", "624444444"));
+        usuarios.add(new Usuario("55", "Carlota", "carlota@email.com", "625555555"));
+        usuarios.add(new Usuario("66", "Juan", "juan@email.com", "626666666"));
+
+        LocalDate hoy = LocalDate.now(); //OBTENEMOS LA FECHA DE HOY CON EL MÉTODO now()
+
+        //PRESTAMOS "NORMALES" REALIZADOS HOY Y QUE SE HAN DE DEVOLVER EN 15 DÍAS
+        prestamos.add(new Prestamo(libros.get(0), usuarios.get(0), hoy, hoy.plusDays(15)));
+        prestamos.add(new Prestamo(libros.get(1), usuarios.get(0), hoy, hoy.plusDays(15)));
+        prestamos.add(new Prestamo(libros.get(5), usuarios.get(0), hoy, hoy.plusDays(15)));
+        prestamos.add(new Prestamo(libros.get(0), usuarios.get(4), hoy, hoy.plusDays(15)));
+        prestamos.add(new Prestamo(libros.get(0), usuarios.get(1), hoy, hoy.plusDays(15)));
+        //PRESTAMOS QUE YA TENIAN QUE HABER SIDO DEVUELTOS PORQUE SU FECHA DE DEVOLUCIÓN ES ANTERIOR A HOY
+        prestamos.add(new Prestamo(libros.get(5), usuarios.get(1), hoy.minusDays(17), hoy.minusDays(2)));
+        prestamos.add(new Prestamo(libros.get(1), usuarios.get(4), hoy.minusDays(18), hoy.minusDays(3)));
+        prestamos.add(new Prestamo(libros.get(2), usuarios.get(4), hoy.minusDays(20), hoy.minusDays(5)));
+        prestamos.add(new Prestamo(libros.get(3), usuarios.get(4), hoy.minusDays(20), hoy.minusDays(5)));
+
+        //PRESTAMOS HISTORICOS QUE YA HAN SIDO DEVUELTOS Y POR TANTO ESTÁN EN LA COLECCION prestamosHist
+        prestamosHist.add(new Prestamo(libros.get(0), usuarios.get(0), hoy.minusDays(30), hoy.minusDays(15)));
+        prestamosHist.add(new Prestamo(libros.get(2), usuarios.get(0), hoy.minusDays(30), hoy.minusDays(15)));
+        prestamosHist.add(new Prestamo(libros.get(7), usuarios.get(4), hoy.minusDays(30), hoy.minusDays(15)));
+        prestamosHist.add(new Prestamo(libros.get(5), usuarios.get(4), hoy.minusDays(20), hoy.minusDays(15)));
+        prestamosHist.add(new Prestamo(libros.get(1), usuarios.get(1), hoy.minusDays(20), hoy.minusDays(5)));
+        prestamosHist.add(new Prestamo(libros.get(7), usuarios.get(2), hoy.minusDays(10), hoy));
+        prestamosHist.add(new Prestamo(libros.get(6), usuarios.get(3), hoy.minusDays(10), hoy));
+    }
+
+    /*public static void cargaDatos() {
 
         libros.add(new Libro("1-11", "El Hobbit", "JRR Tolkien", "Aventuras", 3));
         libros.add(new Libro("1-22", "El Silmarillon", "JRR Tolkien", "Aventuras", 3));
@@ -57,8 +204,7 @@ public class Biblioteca2025 {
         prestamos.add(new Prestamo(libros.get(3), usuarios.get(4), hoy.minusDays(20), hoy.minusDays(5)));
         prestamos.add(new Prestamo(libros.get(6), usuarios.get(4), hoy, hoy.plusDays(2)));
         prestamos.add(new Prestamo(libros.get(6), usuarios.get(1), hoy, hoy.plusDays(5)));
-    }
-
+    }*/
     public static void prorroga() {
         System.out.println("DNI usuario");
         String dni = sc.next();
@@ -194,8 +340,9 @@ public class Biblioteca2025 {
         }
         //</editor-fold>
     }
- // Otra manera de hacerlo es mas efectiva la de arriba
-  /*  public static void devolucionPrestamo() {
+    // Otra manera de hacerlo es mas efectiva la de arriba
+
+    /*  public static void devolucionPrestamo() {
         //<editor-fold defaultstate="collapsed" desc="DEVOLUCION">
 
         System.out.println("DEVOLVER LIBRO");
@@ -221,8 +368,7 @@ public class Biblioteca2025 {
    
         }
         //</editor-fold>
-    }*/ 
-
+    }*/
     public static void modificaUsuario() {
         //<editor-fold defaultstate="collapsed" desc="MODIFICAR USUARIOS">
 
@@ -440,6 +586,7 @@ public class Biblioteca2025 {
         //</editor-fold>
 
     }
+
     public static void gestionPrestamo() {
         //<editor-fold defaultstate="collapsed" desc="MENU PRESTAMO">
         int opcion;
